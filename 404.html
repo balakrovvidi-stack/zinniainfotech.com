@@ -8,33 +8,67 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
+  <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
-    <div class="wrap nav-row">
-      <a class="brand" href="/" aria-label="Zinnia home"><span class="brand-mark">Zinnia</span></a>
+    <div class="wrap bar">
+      <a class="brand" href="/" aria-label="Zinnia home">
+        <svg class="mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><g transform="translate(16 16)" fill="#cf3a62"><path id="mp" d="M0 0C3 -4 3 -9 0 -13C-3 -9 -3 -4 0 0Z"/><use href="#mp" transform="rotate(45)"/><use href="#mp" transform="rotate(90)"/><use href="#mp" transform="rotate(135)"/><use href="#mp" transform="rotate(180)"/><use href="#mp" transform="rotate(225)"/><use href="#mp" transform="rotate(270)"/><use href="#mp" transform="rotate(315)"/><circle r="3.6" fill="#ffcb47"/></g></svg>
+        <span>Zinnia</span>
+      </a>
       <nav class="nav" aria-label="Primary">
-        <a href="/#why-choose-us">Why Choose Us</a>
-        <a href="/#services">Our Services</a>
-        <a href="/#contact">Contact Us</a>
+        <a href="/#services">What we do</a>
+        <a href="/#how">How we work</a>
+        <a href="/#why">Why Zinnia</a>
+        <a class="btn btn-primary" href="/#contact">Request a free evaluation</a>
       </nav>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu"><span></span><span></span></button>
     </div>
+    <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile" hidden>
+      <a href="/#services">What we do</a>
+      <a href="/#how">How we work</a>
+      <a href="/#why">Why Zinnia</a>
+      <a href="/#contact">Contact</a>
+      <a class="btn btn-primary" href="/#contact">Request a free evaluation</a>
+    </nav>
   </header>
-  <main class="wrap simple">
+
+  <main id="main" class="wrap simple">
     <div>
-      <p class="eyebrow">404</p>
-      <h1>We couldn't find that page</h1>
-      <p>The page may have moved when we refreshed the site. Everything you need is on the home page.</p>
-      <p><a class="btn" href="/">Back to home</a></p>
+      <h1>We could not find that page.</h1>
+      <p>It may have moved when the site was rebuilt. Everything is on the home page.</p>
+      <p><a class="btn btn-primary" href="/">Back to the home page</a></p>
     </div>
   </main>
   <footer class="site-footer">
-    <div class="wrap foot-row">
-      <span class="brand-mark small">Zinnia</span>
-      <p>© 2026 by Zinnia FZE · Dubai, UAE</p>
+    <div class="wrap foot">
+      <p>© 2026 Zinnia FZE. 46‑E Maktabi, 18th Floor, Sheikh Rashid Tower, DWTC, Dubai, United Arab Emirates.</p>
+      <nav aria-label="Footer">
+        <a href="/#services">What we do</a>
+        <a href="/#how">How we work</a>
+        <a href="/#why">Why Zinnia</a>
+        <a href="/#contact">Contact</a>
+      </nav>
     </div>
   </footer>
+  <script>
+    (function () {
+      var btn = document.querySelector('.nav-toggle');
+      var nav = document.getElementById('mobile-nav');
+      if (!btn || !nav) return;
+      btn.addEventListener('click', function () {
+        var open = btn.getAttribute('aria-expanded') === 'true';
+        btn.setAttribute('aria-expanded', String(!open));
+        btn.setAttribute('aria-label', open ? 'Open menu' : 'Close menu');
+        nav.hidden = open;
+      });
+      nav.addEventListener('click', function (e) {
+        if (e.target.tagName === 'A') { nav.hidden = true; btn.setAttribute('aria-expanded', 'false'); }
+      });
+    })();
+  </script>
 </body>
 </html>
