@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://zinniainfotech.com/sitemap.xml
