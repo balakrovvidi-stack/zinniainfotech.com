@@ -118,16 +118,16 @@ h3 { font-weight: 600; font-size: 1.2rem; line-height: 1.3; }
 
 /* Contact block: CTA and form together */
 .contact { background: var(--ink); color: #fff; padding: clamp(72px, 9vw, 120px) 0; }
-.contact-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 56px 80px; align-items: start; }
+.contact-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 56px 64px; align-items: start; }
 .contact-copy p { color: rgba(255,255,255,.84); max-width: 42ch; margin-top: 18px; }
 .contact-copy address { font-style: normal; margin-top: 36px; border-top: 1px solid rgba(255,255,255,.18); padding-top: 24px; }
 .contact-copy address p { margin: 0 0 10px; color: rgba(255,255,255,.84); }
 .contact-copy address a { color: #fff; text-decoration: none; font-weight: 600; }
 .contact-copy address a:hover { text-decoration: underline; text-underline-offset: 4px; }
-.form { background: #fff; color: var(--ink); border-radius: 8px; padding: 32px; display: grid; gap: 18px; }
-.form .two { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-.form label { display: grid; gap: 6px; font-weight: 500; font-size: .95rem; }
-.form input, .form textarea { font: inherit; font-size: 1rem; padding: 12px 14px; border: 1.5px solid var(--rule); border-radius: 6px; background: #fff; color: var(--ink); }
+.form { background: #fff; color: var(--ink); border-radius: 8px; padding: 32px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; min-width: 0; }
+.form .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; min-width: 0; }
+.form label { display: grid; gap: 6px; font-weight: 500; font-size: .95rem; min-width: 0; }
+.form input, .form textarea { width: 100%; min-width: 0; font: inherit; font-size: 1rem; padding: 12px 14px; border: 1.5px solid var(--rule); border-radius: 6px; background: #fff; color: var(--ink); }
 .form input:focus, .form textarea:focus { border-color: var(--ink); outline: none; }
 .form textarea { resize: vertical; min-height: 130px; }
 .form .btn { justify-self: start; }
